@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — evidence first</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="cover">
+  <div>
+    <p class="eyebrow">PRE-TOKEN RADAR · SEALED SNAPSHOT</p>
+    <h1>Every protocol accounted for.<br>Every value shows its work.</h1>
+    <p class="lede" id="lede"></p>
+  </div>
+  <div class="proof" id="proof"></div>
+</header>
+<section class="strip" id="strip" aria-label="Integrity accounting"></section>
+<section class="method" id="method"></section>
+<main class="layout">
+  <section class="board-card">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search protocol, category, chain…" aria-label="Search">
+      <select id="cat" aria-label="Category"></select>
+      <select id="verdict" aria-label="Farm verdict">
+        <option value="">All verdicts</option><option>PURSUE</option><option>WATCH</option><option>SKIP</option>
+      </select>
+      <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+      <span id="count"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th data-sort="rank">#</th><th data-sort="name">Protocol</th>
+          <th data-sort="implied_value_usd">Expected value</th><th>80% range</th>
+          <th data-sort="token_odds">Peer odds</th><th data-sort="tvl_usd">TVL</th>
+          <th data-sort="change_7d">7d</th><th data-sort="farm_net_per_hour_usd">Farm $/h</th><th>Verdict</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Expected value = conditional launch value × peer token-record odds. Odds describe this snapshot's peer record, not a launch date. Ranges are bootstrap p10–p90.</p>
+  </section>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+<section class="live-card">
+  <h2>Live-token comparables (set aside, never ranked)</h2>
+  <p>These already record a token. They calibrate the size curve and peer multiples; they are not launch candidates.</p>
+  <div id="live" class="live-grid"></div>
+</section>
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
